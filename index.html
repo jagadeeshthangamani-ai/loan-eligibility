@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI-Powered Loan Eligibility Prediction System. Analyze loan options, calculate EMIs, train machine learning models, and get instant eligibility decisions.">
+  <title>AuraLoan - AI Loan Eligibility Prediction System</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+  <!-- App Shell -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <i class="fa-solid fa-brain-circuit logo-icon"></i>
+        </div>
+        <span class="brand-name">Aura<span>Loan</span></span>
+      </div>
+      
+      <nav class="nav-menu">
+        <a href="#portal" class="nav-item active" id="nav-portal">
+          <i class="fa-solid fa-file-invoice-dollar"></i>
+          <span>Apply Loan</span>
+        </a>
+        <a href="#sandbox" class="nav-item" id="nav-sandbox">
+          <i class="fa-solid fa-sliders"></i>
+          <span>Model Sandbox</span>
+        </a>
+        <a href="#admin" class="nav-item" id="nav-admin">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Admin Dashboard</span>
+        </a>
+        <a href="#history" class="nav-item" id="nav-history">
+          <i class="fa-solid fa-history"></i>
+          <span>History Log</span>
+        </a>
+      </nav>
+
+      <div class="model-status-card">
+        <div class="status-indicator-container">
+          <span class="status-dot pulsing bg-rose" id="sidebar-status-dot"></span>
+          <span class="status-text" id="sidebar-status-text">Model: Untrained</span>
+        </div>
+        <p class="status-desc">AI predictions require training the models first.</p>
+        <button class="btn btn-sm btn-outline-primary w-full" id="sidebar-train-btn">
+          <i class="fa-solid fa-bolt"></i> Quick Train
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <p>&copy; 2026 AuraLoan Inc.</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-search">
+          <span class="current-date-badge">
+            <i class="fa-regular fa-calendar-days"></i> <span id="header-date">July 6, 2026</span>
+          </span>
+        </div>
+        <div class="user-profile">
+          <div class="avatar">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=256&auto=format&fit=crop" alt="User Profile">
+          </div>
+          <div class="user-info">
+            <span class="user-name">Jagadeesh</span>
+            <span class="user-role">Underwriting Head</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="view-wrapper">
+        
+        <!-- ==============================================
+             PORTAL / APPLICATION SECTION
+             ============================================== -->
+        <section id="portal-section" class="content-view active">
+          
+          <!-- Loan Selector (Intro Screen) -->
+          <div id="loan-selector-view" class="view-step active">
+            <div class="hero-banner">
+              <h1>Select Your Loan Category</h1>
+              <p>Explore instant AI-evaluated loan decisions. Choose a loan product to get started.</p>
+            </div>
+            
+            <div class="loan-type-grid">
+              <!-- Home Loan Card -->
+              <div class="loan-card" data-loan-type="Home">
+                <div class="card-icon home-icon"><i class="fa-solid fa-house-chimney"></i></div>
+                <h3>Home Loan</h3>
+                <p>Finance your dream house with property appraisal and competitive rates.</p>
+                <div class="card-meta">
+                  <span>Interest: 8.5%</span>
+                  <span>Tenure: Up to 30 yrs</span>
+                </div>
+                <button class="btn btn-primary card-btn">Apply Now <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+
+              <!-- Vehicle Loan Card -->
+              <div class="loan-card" data-loan-type="Vehicle">
+                <div class="card-icon vehicle-icon"><i class="fa-solid fa-car"></i></div>
+                <h3>Vehicle Loan</h3>
+                <p>Easy financing for buying commercial or personal vehicles.</p>
+                <div class="card-meta">
+                  <span>Interest: 10.5%</span>
+                  <span>Tenure: Up to 7 yrs</span>
+                </div>
+                <button class="btn btn-primary card-btn">Apply Now <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+
+              <!-- Education Loan Card -->
+              <div class="loan-card" data-loan-type="Education">
+                <div class="card-icon education-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <h3>Education Loan</h3>
+                <p>Fuel academic goals at top institutions with student-friendly tenure.</p>
+                <div class="card-meta">
+                  <span>Interest: 9.0%</span>
+                  <span>Tenure: Up to 15 yrs</span>
+                </div>
+                <button class="btn btn-primary card-btn">Apply Now <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+
+              <!-- Personal Loan Card -->
+              <div class="loan-card" data-loan-type="Personal">
+                <div class="card-icon personal-icon"><i class="fa-solid fa-user-tie"></i></div>
+                <h3>Personal Loan</h3>
+                <p>Collateral-free quick loans for emergency or discretionary needs.</p>
+                <div class="card-meta">
+                  <span>Interest: 13.5%</span>
+                  <span>Tenure: Up to 5 yrs</span>
+                </div>
+                <button class="btn btn-primary card-btn">Apply Now <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+
+              <!-- Business Loan Card -->
+              <div class="loan-card" data-loan-type="Business">
+                <div class="card-icon business-icon"><i class="fa-solid fa-briefcase"></i></div>
+                <h3>Business Loan</h3>
+                <p>Expand operations, buy inventory or invest in plant and machinery.</p>
+                <div class="card-meta">
+                  <span>Interest: 12.0%</span>
+                  <span>Tenure: Up to 10 yrs</span>
+                </div>
+                <button class="btn btn-primary card-btn">Apply Now <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+
+              <!-- Agri Loan Card -->
+              <div class="loan-card" data-loan-type="Agricultural">
+                <div class="card-icon agricultural-icon"><i class="fa-solid fa-wheat-awn"></i></div>
+                <h3>Agricultural Loan</h3>
+                <p>Subsidized financial plans for crop seasons, land purchase or implements.</p>
+                <div class="card-meta">
+                  <span>Interest: 6.5%</span>
+                  <span>Tenure: Up to 7 yrs</span>
+                </div>
+                <button class="btn btn-primary card-btn">Apply Now <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wizard Form View -->
+          <div id="loan-form-view" class="view-step">
+            <div class="form-header">
+              <button class="btn-back" id="btn-back-to-selector">
+                <i class="fa-solid fa-chevron-left"></i> Change Loan Type
+              </button>
+              <div class="loan-badge" id="form-loan-badge">
+                <i class="fa-solid fa-house-chimney"></i> Home Loan Application
+              </div>
+            </div>
+
+            <!-- Steps Progress Bar -->
+            <div class="wizard-progress">
+              <div class="progress-track">
+                <div class="progress-bar-fill" id="wizard-progress-bar"></div>
+              </div>
+              <div class="wizard-step-node active" data-step="1">
+                <div class="step-num">1</div>
+                <div class="step-label">Applicant</div>
+              </div>
+              <div class="wizard-step-node" data-step="2">
+                <div class="step-num">2</div>
+                <div class="step-label">Financials</div>
+              </div>
+              <div class="wizard-step-node" data-step="3">
+                <div class="step-num">3</div>
+                <div class="step-label">Loan Details</div>
+              </div>
+            </div>
+
+            <!-- Form Container -->
+            <form id="loan-application-form" class="wizard-form-box" novalidate>
+              
+              <!-- STEP 1: Applicant Profile -->
+              <div class="form-step-content active" data-step="1">
+                <div class="form-section-title">
+                  <h2>Applicant Profile</h2>
+                  <p>Provide basic personal identity details.</p>
+                </div>
+                
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="input-name">Full Name <span class="required">*</span></label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-user"></i>
+                      <input type="text" id="input-name" placeholder="John Doe" required>
+                    </div>
+                    <span class="validation-message">Name is required</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="input-age">Age <span class="required">*</span></label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-cake-candles"></i>
+                      <input type="number" id="input-age" min="18" max="90" placeholder="30" required>
+                    </div>
+                    <span class="validation-message" id="age-validation-msg">Age must be between 18 and 90</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="input-gender">Gender <span class="required">*</span></label>
+                    <select id="input-gender" required>
+                      <option value="" disabled selected>Select Gender</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <span class="validation-message">Select a valid gender</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="input-marital">Marital Status <span class="required">*</span></label>
+                    <select id="input-marital" required>
+                      <option value="" disabled selected>Select Status</option>
+                      <option value="Single">Single</option>
+                      <option value="Married">Married</option>
+                    </select>
+                    <span class="validation-message">Select a valid status</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="input-education">Education <span class="required">*</span></label>
+                    <select id="input-education" required>
+                      <option value="" disabled selected>Select Qualification</option>
+                      <option value="Graduate">Graduate</option>
+                      <option value="Non-Graduate">Non-Graduate</option>
+                    </select>
+                    <span class="validation-message">Select qualification</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="input-dependents">Dependents <span class="required">*</span></label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-users-rectangle"></i>
+                      <input type="number" id="input-dependents" min="0" max="10" value="0" required>
+                    </div>
+                    <span class="validation-message">Enter dependents (0-10)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 2: Financial Details -->
+              <div class="form-step-content" data-step="2">
+                <div class="form-section-title">
+                  <h2>Financial Profile</h2>
+                  <p>Provide details of incomes, credits, and current liabilities.</p>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group" id="group-employment">
+                    <label for="input-employment">Employment Type <span class="required">*</span></label>
+                    <select id="input-employment" required>
+                      <option value="" disabled selected>Select Employment</option>
+                      <option value="Salaried">Salaried</option>
+                      <option value="Self-employed">Self-employed</option>
+                    </select>
+                    <span class="validation-message">Select employment type</span>
+                  </div>
+
+                  <div class="form-group" id="group-income">
+                    <label for="input-income">Monthly Income (₹) <span class="required">*</span></label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-wallet"></i>
+                      <input type="number" id="input-income" min="0" placeholder="5000" required>
+                    </div>
+                    <span class="validation-message">Enter positive income</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="input-credit-score">Credit Score (300-900) <span class="required">*</span></label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-gauge-high"></i>
+                      <input type="number" id="input-credit-score" min="300" max="900" placeholder="700" required>
+                    </div>
+                    <span class="validation-message">Score must be 300 to 900</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="input-credit-history">Credit History <span class="required">*</span></label>
+                    <select id="input-credit-history" required>
+                      <option value="Good" selected>Good Repayment History</option>
+                      <option value="Bad">Poor/Defaulted History</option>
+                    </select>
+                    <span class="validation-message">Select credit history</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="input-existing-emi">Existing Monthly EMIs (₹)</label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-receipt"></i>
+                      <input type="number" id="input-existing-emi" min="0" placeholder="0">
+                    </div>
+                    <span class="validation-message">Enter valid EMI amount</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="input-bank-balance">Savings Account Balance (₹) <span class="required">*</span></label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-building-columns"></i>
+                      <input type="number" id="input-bank-balance" min="0" placeholder="2500" required>
+                    </div>
+                    <span class="validation-message">Enter valid balance</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 3: Loan & Specific Criteria Details -->
+              <div class="form-step-content" data-step="3">
+                <div class="form-section-title">
+                  <h2>Loan Configuration</h2>
+                  <p>Specify the loan requirements and dynamic parameters.</p>
+                </div>
+
+                <div class="form-grid">
+                  <!-- General Loan Inputs (Amount & Tenure) -->
+                  <div class="form-group">
+                    <label for="input-loan-amount">Requested Loan Amount (₹) <span class="required">*</span></label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-hand-holding-dollar"></i>
+                      <input type="number" id="input-loan-amount" min="1000" placeholder="100000" required>
+                    </div>
+                    <span class="validation-message">Amount must be greater than ₹1,000</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="input-loan-tenure">Loan Tenure (Years) <span class="required">*</span></label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-clock"></i>
+                      <input type="number" id="input-loan-tenure" min="1" max="30" placeholder="15" required>
+                    </div>
+                    <span class="validation-message" id="tenure-validation-msg">Tenure must be 1 to 30 years</span>
+                  </div>
+
+                  <!-- Dynamic Fields (Shown/Hidden based on Loan Type) -->
+                  
+                  <!-- Home Loan Specific -->
+                  <div class="form-group dynamic-field" id="field-property-area">
+                    <label for="input-property-area">Property Location Area <span class="required">*</span></label>
+                    <select id="input-property-area">
+                      <option value="Urban">Urban</option>
+                      <option value="Semi-Urban">Semi-Urban</option>
+                      <option value="Rural">Rural</option>
+                    </select>
+                  </div>
+                  <div class="form-group dynamic-field" id="field-assets-value">
+                    <label for="input-assets-value">Property/Collateral Collateral Value (₹) <span class="required">*</span></label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-vault"></i>
+                      <input type="number" id="input-assets-value" min="0" placeholder="150000">
+                    </div>
+                    <span class="validation-message">Enter property/collateral value</span>
+                  </div>
+
+                  <!-- Education Loan Specific -->
+                  <div class="form-group dynamic-field" id="field-admission-status">
+                    <label for="input-admission-status">Admission Status <span class="required">*</span></label>
+                    <select id="input-admission-status">
+                      <option value="Confirmed">Confirmed Admission</option>
+                      <option value="Pending">Pending/Applied</option>
+                    </select>
+                  </div>
+                  <div class="form-group dynamic-field" id="field-academic-score">
+                    <label for="input-academic-score">Academic Score / Percentage (%) <span class="required">*</span></label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-award"></i>
+                      <input type="number" id="input-academic-score" min="0" max="100" placeholder="85">
+                    </div>
+                    <span class="validation-message">Score must be 0 to 100</span>
+                  </div>
+                  <div class="form-group dynamic-field" id="field-coapplicant-income">
+                    <label for="input-coapplicant-income">Parent/Co-applicant Monthly Income (₹) <span class="required">*</span></label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-people-group"></i>
+                      <input type="number" id="input-coapplicant-income" min="0" placeholder="4000">
+                    </div>
+                    <span class="validation-message">Enter parent income</span>
+                  </div>
+
+                  <!-- Business Loan Specific -->
+                  <div class="form-group dynamic-field" id="field-business-age">
+                    <label for="input-business-age">Years in Business <span class="required">*</span></label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-calendar-day"></i>
+                      <input type="number" id="input-business-age" min="0" step="0.5" placeholder="3">
+                    </div>
+                    <span class="validation-message">Enter years in business</span>
+                  </div>
+                  <div class="form-group dynamic-field" id="field-annual-turnover">
+                    <label for="input-annual-turnover">Annual Turnover (₹) <span class="required">*</span></label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-arrow-trend-up"></i>
+                      <input type="number" id="input-annual-turnover" min="0" placeholder="1000000">
+                    </div>
+                    <span class="validation-message">Enter annual turnover</span>
+                  </div>
+                  <div class="form-group dynamic-field" id="field-annual-profit">
+                    <label for="input-annual-profit">Annual Net Profit (₹) <span class="required">*</span></label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-sack-dollar"></i>
+                      <input type="number" id="input-annual-profit" min="0" placeholder="150000">
+                    </div>
+                    <span class="validation-message">Enter annual net profit</span>
+                  </div>
+                  <div class="form-group dynamic-field" id="field-tax-returns">
+                    <label for="input-tax-returns">Tax Returns Filed <span class="required">*</span></label>
+                    <select id="input-tax-returns">
+                      <option value="Yes">Yes, files regular ITRs</option>
+                      <option value="No">No</option>
+                    </select>
+                  </div>
+                  <div class="form-group dynamic-field" id="field-business-assets">
+                    <label for="input-business-assets">Business Fixed & Liquid Assets (₹) <span class="required">*</span></label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-boxes-packing"></i>
+                      <input type="number" id="input-business-assets" min="0" placeholder="200000">
+                    </div>
+                    <span class="validation-message">Enter business assets value</span>
+                  </div>
+
+                  <!-- Agricultural Loan Specific -->
+                  <div class="form-group dynamic-field" id="field-land-size">
+                    <label for="input-land-size">Land Size (Acres) <span class="required">*</span></label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-vector-square"></i>
+                      <input type="number" id="input-land-size" min="0.1" step="0.1" placeholder="5">
+                    </div>
+                    <span class="validation-message">Enter land size (min 0.1)</span>
+                  </div>
+                  <div class="form-group dynamic-field" id="field-farmer-status">
+                    <label for="input-farmer-status">Farmer Land Status <span class="required">*</span></label>
+                    <select id="input-farmer-status">
+                      <option value="Owner">Land Owner</option>
+                      <option value="Tenant">Lease / Tenant Farmer</option>
+                    </select>
+                  </div>
+                  <div class="form-group dynamic-field" id="field-crop-type">
+                    <label for="input-crop-type">Primary Crop Type <span class="required">*</span></label>
+                    <select id="input-crop-type">
+                      <option value="Cash Crop">Cash Crop (Cotton, Sugarcane etc.)</option>
+                      <option value="Food Crop">Food Grains (Paddy, Wheat etc.)</option>
+                      <option value="Horticulture">Horticulture (Fruits, Vegetables)</option>
+                    </select>
+                  </div>
+                  <div class="form-group dynamic-field" id="field-agri-income">
+                    <label for="input-agri-income">Annual Agricultural Revenue (₹) <span class="required">*</span></label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-seedling"></i>
+                      <input type="number" id="input-agri-income" min="0" placeholder="25000">
+                    </div>
+                    <span class="validation-message">Enter agri revenue</span>
+                  </div>
+                  <div class="form-group dynamic-field" id="field-agri-assets">
+                    <label for="input-agri-assets">Total Agricultural Assets Value (₹)</label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-tractor"></i>
+                      <input type="number" id="input-agri-assets" min="0" placeholder="50000">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Wizard Footer Controls -->
+              <div class="form-footer">
+                <button type="button" class="btn btn-secondary" id="btn-wizard-prev" style="display: none;">
+                  <i class="fa-solid fa-arrow-left"></i> Previous
+                </button>
+                <button type="button" class="btn btn-primary" id="btn-wizard-next">
+                  Next <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button type="submit" class="btn btn-success glow-green" id="btn-wizard-submit" style="display: none;">
+                  <i class="fa-solid fa-bolt"></i> Evaluate Eligibility
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- Loading/Evaluating View -->
+          <div id="loan-loading-view" class="view-step">
+            <div class="loader-container">
+              <div class="radar-box">
+                <div class="radar-ring"></div>
+                <div class="radar-ring"></div>
+                <div class="radar-ring"></div>
+                <i class="fa-solid fa-brain-circuit loader-brain"></i>
+              </div>
+              
+              <h2>Analyzing Risk Profile</h2>
+              <p>Please wait. The AuraLoan AI models are scoring the financial parameters...</p>
+
+              <div class="loading-checkpoints">
+                <div class="checkpoint" id="chk-1">
+                  <i class="fa-solid fa-circle-notch spinner-icon"></i>
+                  <span>Verifying applicant hard eligibility criteria...</span>
+                </div>
+                <div class="checkpoint" id="chk-2">
+                  <i class="fa-solid fa-circle-notch spinner-icon"></i>
+                  <span>Extracting financial features and normalizations...</span>
+                </div>
+                <div class="checkpoint" id="chk-3">
+                  <i class="fa-solid fa-circle-notch spinner-icon"></i>
+                  <span>Evaluating Logistic Regression neural weights...</span>
+                </div>
+                <div class="checkpoint" id="chk-4">
+                  <i class="fa-solid fa-circle-notch spinner-icon"></i>
+                  <span>Calculating maximum leverage and estimated EMIs...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Results View -->
+          <div id="loan-results-view" class="view-step">
+            
+            <div class="results-layout">
+              <!-- Result Status Panel -->
+              <div class="result-status-card" id="results-card-container">
+                <div class="status-badge-container">
+                  <div class="status-glow-icon" id="results-status-icon-box">
+                    <i class="fa-solid fa-check" id="results-status-icon"></i>
+                  </div>
+                  <h1 id="results-decision-text">Approved</h1>
+                  <p id="results-name-text">Congratulations John Doe, your loan is approved.</p>
+                </div>
+
+                <div class="probability-score-wrapper">
+                  <div class="probability-ring-outer">
+                    <svg class="progress-ring-svg" width="160" height="160">
+                      <circle class="progress-ring-bg" stroke="#1e293b" stroke-width="12" fill="transparent" r="70" cx="80" cy="80"/>
+                      <circle class="progress-ring-fill" stroke="var(--emerald-500)" stroke-width="12" stroke-dasharray="439.8" stroke-dashoffset="439.8" fill="transparent" r="70" cx="80" cy="80" id="probability-progress-circle"/>
+                    </svg>
+                    <div class="probability-score-text">
+                      <span id="probability-pct-text">91%</span>
+                      <span class="prob-lbl">AI Confidence</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Live Critical Factor Feedback -->
+                <div class="eligibility-feedback-box" id="results-feedback-box">
+                  <div class="feedback-icon"><i class="fa-solid fa-triangle-exclamation" id="results-feedback-icon"></i></div>
+                  <div class="feedback-text-content">
+                    <span class="feedback-title" id="results-feedback-title">Primary Drag Factor</span>
+                    <p id="results-feedback-text">Critical Factor: Details go here.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Main Metrics & Recommendations Details -->
+              <div class="result-details-panel">
+                <div class="details-grid">
+                  <div class="metric-block card-glass">
+                    <span class="m-label">Requested Loan</span>
+                    <span class="m-val" id="metric-requested-amount">₹100,000</span>
+                  </div>
+                  <div class="metric-block card-glass">
+                    <span class="m-label">Max Eligible Loan</span>
+                    <span class="m-val color-emerald" id="metric-max-eligible">₹120,500</span>
+                  </div>
+                  <div class="metric-block card-glass">
+                    <span class="m-label">Estimated EMI</span>
+                    <span class="m-val" id="metric-estimated-emi">₹835/mo</span>
+                  </div>
+                  <div class="metric-block card-glass">
+                    <span class="m-label">Interest Rate</span>
+                    <span class="m-val" id="metric-interest-rate">8.5% p.a.</span>
+                  </div>
+                </div>
+
+                <!-- EMI Calculator Slider panel -->
+                <div class="emi-interactive-box card-glass">
+                  <h3>Interactive EMI Calculator</h3>
+                  <p>Fine-tune terms and check real-time changes on your potential monthly payments.</p>
+                  
+                  <div class="calculator-slider-group">
+                    <div class="slider-header">
+                      <span>Loan Amount (₹)</span>
+                      <span class="slider-bubble" id="calc-val-amount">₹100,000</span>
+                    </div>
+                    <input type="range" class="range-slider" id="calc-slider-amount" min="1000" max="5000000" step="1000" value="100000">
+                  </div>
+
+                  <div class="calculator-slider-cols">
+                    <div class="calculator-slider-group w-50">
+                      <div class="slider-header">
+                        <span>Tenure (Years)</span>
+                        <span class="slider-bubble" id="calc-val-tenure">15 Years</span>
+                      </div>
+                      <input type="range" class="range-slider" id="calc-slider-tenure" min="1" max="30" step="1" value="15">
+                    </div>
+
+                    <div class="calculator-slider-group w-50">
+                      <div class="slider-header">
+                        <span>Interest Rate (%)</span>
+                        <span class="slider-bubble" id="calc-val-rate">8.5%</span>
+                      </div>
+                      <input type="range" class="range-slider" id="calc-slider-rate" min="3" max="25" step="0.1" value="8.5">
+                    </div>
+                  </div>
+
+                  <div class="calculator-result-strip">
+                    <div>
+                      <span class="calc-strip-lbl">Recalculated Monthly Payment:</span>
+                      <span class="calc-strip-val" id="calc-recomputed-emi">₹984.75 / mo</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Reasons list -->
+                <div class="eligibility-analysis card-glass">
+                  <h3>AI Decision Breakdown</h3>
+                  <ul class="analysis-reasons-list" id="results-reasons-list">
+                    <!-- Loaded dynamically -->
+                  </ul>
+                </div>
+
+                <!-- Recommendations panel -->
+                <div class="recommendations-box card-glass">
+                  <h3>AuraLoan Recommended Actions</h3>
+                  <div class="recommendation-strip" id="results-recommendation-box">
+                    <i class="fa-solid fa-lightbulb icon"></i>
+                    <p id="results-recommendation-text">Based on your excellent credit score, you qualify for lower rate options. Consider locking this offer immediately.</p>
+                  </div>
+                </div>
+
+                <div class="results-actions">
+                  <button class="btn btn-secondary w-50" id="btn-results-new"><i class="fa-solid fa-redo"></i> Apply Again</button>
+                  <button class="btn btn-outline-primary w-50" id="btn-results-history-go"><i class="fa-solid fa-history"></i> View in Logs</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==============================================
+             SANDBOX / MODEL TRAINING SECTION
+             ============================================== -->
+        <section id="sandbox-section" class="content-view">
+          <div class="section-title-bar">
+            <div>
+              <h1>AI Model Sandbox</h1>
+              <p>Configure parameters, view historical datasets, and run training for Logistic Regression classifiers.</p>
+            </div>
+            <div class="sandbox-header-controls">
+              <span class="sandbox-model-badge badge-red" id="sandbox-model-badge">
+                <i class="fa-solid fa-circle-exclamation"></i> Model: Untrained
+              </span>
+            </div>
+          </div>
+
+          <div class="sandbox-grid">
+            <!-- Training Controls panel -->
+            <div class="sandbox-panel card-glass">
+              <h3>Training Controls</h3>
+              <p class="panel-desc">Configure features to train the Logistic Regression classifiers dynamically in the browser.</p>
+              
+              <div class="form-group mt-4">
+                <label for="sandbox-loan-type">Select Classifier Model</label>
+                <select id="sandbox-loan-type">
+                  <option value="Home" selected>🏠 Home Loan Model</option>
+                  <option value="Vehicle">🚗 Vehicle Loan Model</option>
+                  <option value="Education">🎓 Education Loan Model</option>
+                  <option value="Personal">💼 Personal Loan Model</option>
+                  <option value="Business">🏢 Business Loan Model</option>
+                  <option value="Agricultural">🌾 Agricultural Loan Model</option>
+                </select>
+              </div>
+
+              <div class="sandbox-slider-row">
+                <div class="form-group w-50">
+                  <label for="sandbox-epochs">Training Epochs: <span id="val-epochs">200</span></label>
+                  <input type="range" class="range-slider" id="sandbox-epochs" min="50" max="500" step="10" value="200">
+                </div>
+                <div class="form-group w-50">
+                  <label for="sandbox-lr">Learning Rate (α): <span id="val-lr">0.25</span></label>
+                  <input type="range" class="range-slider" id="sandbox-lr" min="0.05" max="0.8" step="0.05" value="0.25">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="sandbox-data-size">Dataset Sample Size: <span id="val-data-size">250</span></label>
+                <input type="range" class="range-slider" id="sandbox-data-size" min="100" max="500" step="50" value="250">
+              </div>
+
+              <button class="btn btn-success w-full mt-4 glow-green" id="btn-sandbox-train">
+                <i class="fa-solid fa-graduation-cap"></i> Run Model Training
+              </button>
+
+              <div class="training-metrics-panel mt-4" style="display: none;" id="training-metrics-panel">
+                <h4>Training Progress</h4>
+                <div class="progress-details-row">
+                  <div>
+                    <span>Epochs</span>
+                    <strong id="metric-train-epochs">200/200</strong>
+                  </div>
+                  <div>
+                    <span>Loss</span>
+                    <strong id="metric-train-loss" class="color-rose">0.3421</strong>
+                  </div>
+                  <div>
+                    <span>Accuracy</span>
+                    <strong id="metric-train-accuracy" class="color-emerald">86.4%</strong>
+                  </div>
+                </div>
+                <div class="progress-bar-small mt-2">
+                  <div class="progress-bar-small-fill" id="training-progress-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Graphs Panel -->
+            <div class="sandbox-panel card-glass flex-col">
+              <h3>Training Performance Curves</h3>
+              <p class="panel-desc">Observe live gradient descent binary cross-entropy loss reduction and accuracy improvement charts.</p>
+              
+              <div class="chart-container flex-grow mt-4">
+                <canvas id="trainingChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Feature Weights Panel -->
+            <div class="sandbox-panel card-glass flex-col">
+              <h3>Trained Feature Weights</h3>
+              <p class="panel-desc">Visualizes the coefficient weights assigned by the model. Positive values increase approval chance, negative decrease it.</p>
+              
+              <div class="chart-container flex-grow mt-4">
+                <canvas id="weightsChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Model Weight Adjustments Panel -->
+            <div class="sandbox-panel card-glass">
+              <h3>Model Weights Fine-Tuning</h3>
+              <p class="panel-desc">Simulate a hybrid engine. Manually override model weights here to bypass machine learning outcomes.</p>
+              
+              <div class="manual-weights-container" id="manual-weights-list">
+                <!-- Dynamically generated sliders for active features -->
+                <p class="no-data-msg">Train the model first to fetch features and weights.</p>
+              </div>
+              <button class="btn btn-outline-primary w-full mt-4" id="btn-reset-weights" style="display: none;">
+                <i class="fa-solid fa-rotate-left"></i> Reset to Trained Weights
+              </button>
+            </div>
+          </div>
+
+          <!-- Dataset Explorer -->
+          <div class="sandbox-explorer card-glass mt-6">
+            <div class="explorer-header">
+              <div>
+                <h3>Historical Training Samples</h3>
+                <p>Observe representative samples of the synthetic dataset fed into the classifier.</p>
+              </div>
+              <button class="btn btn-sm btn-outline-secondary" id="btn-refresh-explorer">
+                <i class="fa-solid fa-rotate"></i> Regerate Data
+              </button>
+            </div>
+            
+            <div class="table-container mt-4">
+              <table class="data-table" id="sandbox-data-table">
+                <thead>
+                  <!-- Dynamically populated headers -->
+                </thead>
+                <tbody>
+                  <!-- Dynamically populated rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================
+             ADMIN DASHBOARD SECTION
+             ============================================== -->
+        <section id="admin-section" class="content-view">
+          <div class="section-title-bar">
+            <div>
+              <h1>AuraLoan Admin Center</h1>
+              <p>Configure global business loan rules, interest thresholds, and analyze application ratios.</p>
+            </div>
+          </div>
+
+          <div class="admin-grid-top">
+            <!-- Analytics Cards -->
+            <div class="analytics-card card-glass">
+              <div class="card-icon home-icon"><i class="fa-solid fa-folder-open"></i></div>
+              <div class="metric-info">
+                <span class="m-label">Total Applications</span>
+                <strong class="m-value" id="admin-stat-total">0</strong>
+                <span class="m-trend color-emerald"><i class="fa-solid fa-circle-check"></i> Active Session</span>
+              </div>
+            </div>
+
+            <div class="analytics-card card-glass">
+              <div class="card-icon business-icon"><i class="fa-solid fa-percentage"></i></div>
+              <div class="metric-info">
+                <span class="m-label">Approval Rate</span>
+                <strong class="m-value" id="admin-stat-rate">0%</strong>
+                <span class="m-trend color-emerald" id="admin-stat-rate-sub">0 Approved</span>
+              </div>
+            </div>
+
+            <div class="analytics-card card-glass">
+              <div class="card-icon personal-icon"><i class="fa-solid fa-gauge-high"></i></div>
+              <div class="metric-info">
+                <span class="m-label">Avg Credit Score</span>
+                <strong class="m-value" id="admin-stat-credit">0</strong>
+                <span class="m-trend" id="admin-stat-credit-sub">Applicant Average</span>
+              </div>
+            </div>
+
+            <div class="analytics-card card-glass">
+              <div class="card-icon agricultural-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+              <div class="metric-info">
+                <span class="m-label">Avg Debt-to-Income</span>
+                <strong class="m-value" id="admin-stat-dti">0%</strong>
+                <span class="m-trend" id="admin-stat-dti-sub">Average DTI leverage</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-main-grid mt-6">
+            <!-- Config Form -->
+            <div class="admin-panel card-glass">
+              <h3>Global Eligibility Rules</h3>
+              <p class="panel-desc">Tweak business rule baselines applied in tandem with ML predictions.</p>
+              
+              <form id="admin-config-form" class="mt-4">
+                <div class="form-group">
+                  <label for="admin-min-credit">Minimum Allowed Credit Score: <span id="val-admin-min-credit">580</span></label>
+                  <input type="range" class="range-slider" id="admin-min-credit" min="300" max="850" step="10" value="580">
+                  <p class="field-desc">Applicants with scores below this limit are auto-rejected by hard criteria rules.</p>
+                </div>
+
+                <div class="form-group mt-4">
+                  <label for="admin-max-dti">Maximum Allowed DTI Ratio: <span id="val-admin-max-dti">55%</span></label>
+                  <input type="range" class="range-slider" id="admin-max-dti" min="20" max="80" step="5" value="55">
+                  <p class="field-desc">Capping the maximum monthly EMI commitments as a percentage of total income.</p>
+                </div>
+
+                <div class="form-group mt-4">
+                  <label for="admin-min-biz-age">Minimum Business Vintage (Years): <span id="val-admin-min-biz-age">2 Years</span></label>
+                  <input type="range" class="range-slider" id="admin-min-biz-age" min="1" max="10" step="1" value="2">
+                  <p class="field-desc">Minimum required active business operational age for Business Loan approvals.</p>
+                </div>
+
+                <h3 class="mt-6">Base Interest Rates (% p.a.)</h3>
+                <div class="interest-rate-inputs mt-4">
+                  <div class="rate-input-group">
+                    <label for="rate-home">Home</label>
+                    <input type="number" id="rate-home" step="0.1" min="1" max="25" value="8.5">
+                  </div>
+                  <div class="rate-input-group">
+                    <label for="rate-vehicle">Vehicle</label>
+                    <input type="number" id="rate-vehicle" step="0.1" min="1" max="25" value="10.5">
+                  </div>
+                  <div class="rate-input-group">
+                    <label for="rate-education">Education</label>
+                    <input type="number" id="rate-education" step="0.1" min="1" max="25" value="9.0">
+                  </div>
+                  <div class="rate-input-group">
+                    <label for="rate-personal">Personal</label>
+                    <input type="number" id="rate-personal" step="0.1" min="1" max="25" value="13.5">
+                  </div>
+                  <div class="rate-input-group">
+                    <label for="rate-business">Business</label>
+                    <input type="number" id="rate-business" step="0.1" min="1" max="25" value="12.0">
+                  </div>
+                  <div class="rate-input-group">
+                    <label for="rate-agricultural">Agri</label>
+                    <input type="number" id="rate-agricultural" step="0.1" min="1" max="25" value="6.5">
+                  </div>
+                </div>
+
+                <div class="button-strip mt-6">
+                  <button type="submit" class="btn btn-success glow-green w-full">
+                    <i class="fa-solid fa-save"></i> Save Rules Configuration
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Distribution Charts panel -->
+            <div class="admin-panel card-glass flex-col">
+              <h3>Applications Analytics</h3>
+              <p class="panel-desc">Explore visual breakdowns of processing volumes and categorical distribution charts.</p>
+              
+              <div class="admin-charts-wrapper mt-4 flex-grow">
+                <div class="chart-block">
+                  <h4>Application Categories Distribution</h4>
+                  <div class="chart-canvas-wrapper">
+                    <canvas id="adminCategoriesChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================
+             HISTORY LOG SECTION
+             ============================================== -->
+        <section id="history-section" class="content-view">
+          <div class="section-title-bar">
+            <div>
+              <h1>Underwriting Logs</h1>
+              <p>Search, filter, and review historical applications evaluated in the current environment.</p>
+            </div>
+            <button class="btn btn-sm btn-outline-rose" id="btn-clear-history">
+              <i class="fa-solid fa-trash-can"></i> Clear History Logs
+            </button>
+          </div>
+
+          <div class="history-controls-strip card-glass mt-4">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="history-search-input" placeholder="Search applicant name...">
+            </div>
+            <div class="filter-dropdowns">
+              <select id="history-filter-type">
+                <option value="ALL" selected>All Loan Types</option>
+                <option value="Home">Home Loan</option>
+                <option value="Vehicle">Vehicle Loan</option>
+                <option value="Education">Education Loan</option>
+                <option value="Personal">Personal Loan</option>
+                <option value="Business">Business Loan</option>
+                <option value="Agricultural">Agricultural Loan</option>
+              </select>
+
+              <select id="history-filter-status">
+                <option value="ALL" selected>All Decisions</option>
+                <option value="Approved">Approved Only</option>
+                <option value="Rejected">Rejected Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="history-list-box card-glass mt-4">
+            <div class="table-container">
+              <table class="data-table" id="history-data-table">
+                <thead>
+                  <tr>
+                    <th>Date / Time</th>
+                    <th>Applicant Name</th>
+                    <th>Loan Type</th>
+                    <th>Requested Loan</th>
+                    <th>Credit Score</th>
+                    <th>DTI Ratio</th>
+                    <th>Decision</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="history-table-body">
+                  <!-- Dynamically loaded history rows -->
+                </tbody>
+              </table>
+              <div class="no-history-placeholder" id="history-empty-state">
+                <i class="fa-solid fa-folder-open placeholder-icon"></i>
+                <h3>No Applications Found</h3>
+                <p>Submit a loan application in the apply portal to log initial records.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Detail Modal Dialog -->
+  <div class="modal-backdrop" id="details-modal">
+    <div class="modal-card card-glass">
+      <div class="modal-header">
+        <h3 id="modal-title">Application Underwriting Details</h3>
+        <button class="modal-close" id="btn-modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="modal-content-area">
+        <!-- Loaded dynamically -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btn-modal-print"><i class="fa-solid fa-print"></i> Print Summary</button>
+        <button class="btn btn-primary" id="btn-modal-confirm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="mock-data.js"></script>
+  <script src="ai-model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
